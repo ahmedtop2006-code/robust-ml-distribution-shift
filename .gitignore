@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (downloaded, never committed)
+data/raw/*
+data/processed/*
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
