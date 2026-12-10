@@ -1,0 +1,40 @@
+# Experiment configuration
+# Every setting that can change a result belongs here, not inside code.
+# Values marked TODO are fixed in later phases and logged in docs/decisions_log.md.
+
+project:
+  name: robust-ml-distribution-shift
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+data:
+  source: folktables
+  task: ACSIncome
+  survey: person
+  horizon: 1-Year
+  source_state: CA
+  source_year: "2018"
+  raw_dir: data/raw
+  processed_dir: data/processed
+  train_sample_size: TODO     # set in Phase 3 (SVM/KNN runtime)
+  test_size: 0.2
+  validation_size: 0.2
+
+natural_shift:
+  target_states: TODO         # fix before running experiments
+  target_years: TODO          # fix before running experiments
+
+models:
+  - logistic_regression
+  - decision_tree
+  - random_forest
+  - knn
+  - svm
+
+controlled_shift:
+  types: [covariate, label]
+  intensities: TODO           # justified in Phase 5
+
+evaluation:
+  decision_threshold: 0.5
+  metrics: [accuracy, balanced_accuracy, f1, roc_auc, brier, log_loss, ece]
