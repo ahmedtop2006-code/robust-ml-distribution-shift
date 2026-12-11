@@ -1,0 +1,41 @@
+condition,,model_a,model_b,mean_diff_a_minus_b,seeds_a_better,p_raw,p_holm
+low_education,0,logistic_regression,random_forest,0.013133219999999996,10,0.001953125,0.01953125
+low_education,1,logistic_regression,svm,0.014771780000000007,10,0.001953125,0.01953125
+low_education,2,knn,svm,0.010177220000000006,10,0.001953125,0.01953125
+low_education,3,random_forest,knn,-0.008538659999999993,1,0.005859375,0.041015625
+low_education,4,decision_tree,knn,-0.02139370000000001,2,0.009765625,0.05859375
+low_education,5,logistic_regression,decision_tree,0.025988260000000013,9,0.009765625,0.05859375
+low_education,6,logistic_regression,knn,0.00459456,8,0.01953125,0.078125
+low_education,7,decision_tree,random_forest,-0.012855040000000017,2,0.02734375,0.08203125
+low_education,8,decision_tree,svm,-0.011216480000000006,3,0.130859375,0.26171875
+low_education,9,random_forest,svm,0.0016385600000000111,6,0.4921875,0.4921875
+natural (mean of 6 states),0,random_forest,knn,0.00685289999999999,9,0.00390625,0.0390625
+natural (mean of 6 states),1,knn,svm,-0.0029670333333333145,2,0.01953125,0.17578125
+natural (mean of 6 states),2,logistic_regression,knn,0.003991849999999991,8,0.02734375,0.21875
+natural (mean of 6 states),3,decision_tree,random_forest,-0.006869566666666665,2,0.048828125,0.341796875
+natural (mean of 6 states),4,random_forest,svm,0.003885866666666677,7,0.064453125,0.38671875
+natural (mean of 6 states),5,logistic_regression,random_forest,-0.0028610499999999987,2,0.130859375,0.654296875
+natural (mean of 6 states),6,decision_tree,svm,-0.002983699999999989,3,0.275390625,1.0
+natural (mean of 6 states),7,logistic_regression,decision_tree,0.004008516666666666,7,0.322265625,1.0
+natural (mean of 6 states),8,decision_tree,knn,-1.66666666666742e-05,4,0.76953125,1.0
+natural (mean of 6 states),9,logistic_regression,svm,0.0010248166666666776,5,0.76953125,1.0
+older_workers,0,logistic_regression,knn,0.0099234,10,0.001953125,0.01953125
+older_workers,1,random_forest,knn,0.008490840000000006,10,0.001953125,0.01953125
+older_workers,2,decision_tree,svm,-0.008851100000000008,0,0.001953125,0.01953125
+older_workers,3,knn,svm,-0.007218120000000007,0,0.001953125,0.01953125
+older_workers,4,decision_tree,random_forest,-0.010123820000000006,1,0.00390625,0.0234375
+older_workers,5,logistic_regression,decision_tree,0.011556380000000002,9,0.00390625,0.0234375
+older_workers,6,logistic_regression,svm,0.0027052799999999926,8,0.02734375,0.109375
+older_workers,7,logistic_regression,random_forest,0.0014325599999999946,8,0.16015625,0.48046875
+older_workers,8,decision_tree,knn,-0.0016329800000000002,4,0.556640625,1.0
+older_workers,9,random_forest,svm,0.0012727199999999982,5,0.556640625,1.0
+part_time,0,logistic_regression,random_forest,0.021688640000000002,10,0.001953125,0.01953125
+part_time,1,logistic_regression,svm,0.018020940000000006,10,0.001953125,0.01953125
+part_time,2,random_forest,knn,-0.01416982,0,0.001953125,0.01953125
+part_time,3,knn,svm,0.010502120000000007,10,0.001953125,0.01953125
+part_time,4,logistic_regression,knn,0.00751882,9,0.00390625,0.0234375
+part_time,5,logistic_regression,decision_tree,0.01914248000000001,9,0.00390625,0.0234375
+part_time,6,decision_tree,knn,-0.011623660000000011,1,0.009765625,0.0390625
+part_time,7,random_forest,svm,-0.0036676999999999947,2,0.064453125,0.193359375
+part_time,8,decision_tree,random_forest,0.002546159999999989,6,0.556640625,1.0
+part_time,9,decision_tree,svm,-0.001121540000000005,5,0.921875,1.0
