@@ -15,6 +15,23 @@ A dated record of methodological decisions. Each entry is written **before** the
 | 2026-12-10 | Do not explore other states/years during EDA | Explore all domains together | Prevents choosing natural-shift targets based on what looks convenient | Final |
 | — | Verify ACS coding changes across survey years before temporal shift | — | Variable codes (e.g., occupation, relationship) can change between years | Pending |
 | — | Target states and years for natural shift | — | To be fixed before running experiments | Pending |
-| — | Whether SEX and RAC1P are model inputs | Include / exclude | Ethical and methodological trade-off; discuss with supervisor | Pending |
-| — | Training sample size (SVM and KNN scale poorly) | — | To be set in Phase 3 based on runtime | Pending |
+| 2026-12-10 | Exclude SEX and RAC1P from model inputs by default (configurable); keep them for subgroup evaluation | Include them | Study is about robustness, not fairness interventions; exclusion does not remove proxies (POBP, OCCP) | Default — confirm with supervisor |
+| 2026-12-10 | Keep duplicate rows | Drop duplicates | EDA: 501 feature-identical groups have both target values, so duplicates are likely distinct people | Final |
+| 2026-12-10 | Keep all rows flagged as outliers | Remove IQR outliers | WKHP flags come from the spike at 40 h; extreme values plausible or likely top-coded | Final |
+| 2026-12-10 | 60/20/20 split grouped by household (SERIALNO), stratified by target | Random split | EDA: 73.9% of people share a household with someone else in the data | Final |
+| 2026-12-10 | Imputer kept in pipeline as safeguard (median / most frequent, fitted on train) | No imputer | No missing values in CA 2018, but other domains may have them | Final |
+| 2026-12-10 | One-hot encoding with min_frequency=0.1% and handle_unknown="infrequent_if_exist" | Plain one-hot; target encoding | Many rare OCCP/POBP codes; unseen codes likely under geographic shift; avoids target-encoding leakage risk | Final |
+| 2026-12-10 | SCHL treated as numeric (ordered) and scaled | One-hot | Codes are ordered; limitation: assumes roughly equal spacing | Final |
+| 2026-12-10 | Same preprocessing (incl. scaling) for all five models | Model-specific preprocessing | Keeps the comparison fair; scaling does not affect tree models | Final |
+| 2026-12-10 | Train every model on the same stratified sample of 10,000 rows from the training split | Full training split (~117k) | SVM/KNN scale poorly and models are retrained many times; same sample keeps comparison fair. Limitation: lower absolute performance possible | Final |
+| 2026-12-10 | Light tuning: one hyperparameter per model, 3–4 values, selected by validation ROC-AUC | No tuning; extensive grid search | Avoids comparing a well-configured model with a poorly configured one; test set never used for selection | Final |
+| 2026-12-10 | SVM probabilities via Platt scaling (CalibratedClassifierCV, sigmoid, 5-fold, ensemble=False) | SVC(probability=True) | Explicit and equivalent; probability=True is deprecated in newer scikit-learn | Final |
+| 2026-12-10 | Next phase added: literature review and supervisor proposal before shift experiments | Proceed directly to experiments | Grounds the study in prior work and lets the supervisor shape the design early | Final |
 | — | Shift intensity levels | 0/5/10/20/30% or other | Must be justified in Phase 5 | Pending |
+| 2026-12-11 | Position the project as a small-scale replication-and-extension study, not a new benchmark | Claim novelty | TableShift and WhyShift already study natural shift on ACS data | Final — discuss with supervisor |
+| 2026-12-11 | Add H6 (ID accuracy vs accuracy under shift) and revise expectation for H5 | Keep original hypotheses | Literature: accuracy-on-the-line; prevalence of Y\|X shift in tabular data | Final |
+| 2026-12-11 | Characterize the type of natural shift (covariate vs conditional) before comparing it with simulated shift | Compare performance only | WhyShift shows shift type changes conclusions | Final |
+| 2026-12-11 | Fix hyperparameters to those selected in notebook 03 (`BASELINE_PARAMS`) for all later phases | Re-tune per seed or per condition | Performance changes must not be caused by re-tuning | Final |
+| 2026-12-11 | Reproducibility over 10 seeds; each seed changes the grouped split, the training sample and the model seed | Vary only model seeds | Split variance is often the dominant source (Bouthillier et al., 2021) | Final |
+| 2026-12-11 | Separate variance sources: all seeds (A), model seed only (B), test-set bootstrap (C), grouped 5-fold CV (D) | Report one overall std | Lets the report say where variability comes from instead of assuming it | Final |
+| 2026-12-11 | Make no claim about the cause of the earlier 98.3% observation | Attribute it to distribution shift | Its code, data and settings are not available | Final |

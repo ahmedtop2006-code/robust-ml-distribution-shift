@@ -42,7 +42,7 @@ The core meaning — *effect of shift on performance and reliability across mode
 
 ## 3. Hypotheses
 
-These are **expectations to be tested**, not findings. Each has a null hypothesis (H0) that the experiment could fail to reject.
+These are **expectations to be tested**, not findings. H5 and H6 were updated after the literature review (`docs/literature_review.md`). Each has a null hypothesis (H0) that the experiment could fail to reject.
 
 | ID | Hypothesis (H1) | Null (H0) | Basis |
 |---|---|---|---|
@@ -50,7 +50,8 @@ These are **expectations to be tested**, not findings. Each has a null hypothesi
 | H2 | Under pure label shift, accuracy changes more than ROC-AUC. | Accuracy and ROC-AUC change by similar amounts. | Under pure label shift p(x\|y) is unchanged, so ROC-AUC is expected to be stable while accuracy depends on class proportions. |
 | H3 | The five models differ in how quickly performance degrades with shift intensity. | Degradation rates are equal across models. | Models make different inductive assumptions. **We make no prediction about which model degrades least.** |
 | H4 | Calibration error increases with shift intensity. | Calibration error does not change with intensity. | Probabilities fitted on one distribution need not be calibrated on another. |
-| H5 | Model rankings under simulated and natural shift are positively correlated. *(exploratory)* | No association. | With only five models, statistical power is very low; H5 is descriptive. |
+| H5 | Model rankings under simulated and natural shift are positively correlated. *(exploratory)* | No association. | With only five models, statistical power is very low; H5 is descriptive. Literature note: natural tabular shift is often dominated by Y\|X (concept) shift (Liu et al., 2023), which our simulations do not include, so agreement may be weak. |
+| H6 | Models with higher in-distribution accuracy also tend to have higher accuracy under shift. *(descriptive)* | No association. | Reported for many models and shifts by Miller et al. (2021) and for tabular data by Gardner et al. (2023). Five models only. |
 
 ---
 
