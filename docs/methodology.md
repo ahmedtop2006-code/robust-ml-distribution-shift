@@ -35,7 +35,7 @@ The core meaning — *effect of shift on performance and reliability across mode
 | SQ2 | How does performance change as the intensity of controlled **covariate shift** increases? | Robustness experiments |
 | SQ3 | How does performance change under controlled **label distribution shift**, and do threshold-dependent and threshold-independent metrics respond differently? | Robustness experiments |
 | SQ4 | Does **calibration** (reliability of predicted probabilities) degrade under shift, and does it degrade differently from accuracy? | Robustness experiments, Statistical analysis |
-| SQ5 | How do the models perform under **natural** geographic and temporal shift (other US states, other survey years)? | Robustness experiments |
+| SQ5 | How do the models perform under **natural** geographic shift (other US states, same survey year)? Temporal shift is excluded because variable coding changed between years (see notebook 05). | Robustness experiments |
 | SQ6 | Is the ranking of models by robustness under simulated shift consistent with their ranking under natural shift? *(exploratory)* | Statistical analysis |
 
 ---
@@ -86,7 +86,7 @@ Source data (one state, one year)
 - **The model is trained once and never sees shifted data.** Only the evaluation data changes. This isolates the effect of shift on a fixed model.
 - **Shift is created by resampling, not by editing feature values.** Selecting real rows with a biased probability keeps every test example a real, plausible person. Editing values could create impossible records.
 - **Degradation is computed per seed (paired).** Comparing each shifted result to the baseline from the *same* seed removes seed-to-seed noise from the comparison.
-- **Natural shift** uses the same trained model, evaluated on data from other states and other survey years. These target states and years will be fixed in `configs/experiment_config.yaml` **before** any results are seen.
+- **Natural shift** uses the same trained model, evaluated on 2018 data from six other states (TX, FL, NY, PA, IL, AL), fixed in `configs/experiment_config.yaml` before any model was evaluated under shift. Temporal shift is excluded: occupation codes changed in 2018 and the relationship variable changed in 2019, so a change in performance could reflect recoding rather than real shift.
 - **Concept shift** (a change in p(y\|x)) will not be simulated by flipping labels, because that would create false records with no real-world meaning. Any concept shift will come only from natural (temporal or geographic) data and will be discussed as a possible factor, not a confirmed one.
 
 ---

@@ -16,13 +16,13 @@ data:
   source_year: "2018"
   raw_dir: data/raw
   processed_dir: data/processed
-  train_sample_size: TODO     # set in Phase 3 (SVM/KNN runtime)
+  train_sample_size: 10000    # fixed in notebook 03 (SVM/KNN runtime)
   test_size: 0.2
   validation_size: 0.2
 
 natural_shift:
-  target_states: TODO         # fix before running experiments
-  target_years: TODO          # fix before running experiments
+  target_states: [TX, FL, NY, PA, IL, AL]   # 2018, same coding as training (notebook 05)
+  target_years: []            # temporal shift excluded: OCCP (2018 SOC) and RELP->RELSHIPP (2019) coding changes
 
 models:
   - logistic_regression
@@ -33,7 +33,10 @@ models:
 
 controlled_shift:
   types: [covariate, label]
-  intensities: TODO           # justified in Phase 5
+  test_set_size: 5000
+  covariate_subpopulations: [older_workers, part_time, low_education]   # see src/distribution_shift.py
+  covariate_alphas: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0]
+  label_positive_rates: [0.10, 0.20, 0.30, source, 0.50, 0.60, 0.70]
 
 evaluation:
   decision_threshold: 0.5

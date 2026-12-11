@@ -13,8 +13,8 @@ A dated record of methodological decisions. Each entry is written **before** the
 | 2026-12-10 | Treat integer-coded ACS variables as categorical (except AGEP, WKHP numerical; SCHL ordinal) | Treat all integers as numbers | Codes are labels, not quantities | Final |
 | 2026-12-10 | Keep SERIALNO (household ID) and PWGTP (weight) as metadata, not features | Drop them | Needed to check household leakage and to document the weighting limitation | Final |
 | 2026-12-10 | Do not explore other states/years during EDA | Explore all domains together | Prevents choosing natural-shift targets based on what looks convenient | Final |
-| — | Verify ACS coding changes across survey years before temporal shift | — | Variable codes (e.g., occupation, relationship) can change between years | Pending |
-| — | Target states and years for natural shift | — | To be fixed before running experiments | Pending |
+| 2026-12-11 | Exclude temporal shift from the main experiments (future work) | Compare 2018 with other years | Verified: 2018 SOC occupation codes start in 2018 (2010 SOC before); RELP replaced by RELSHIPP from 2019; no standard 2020 1-year data | Final |
+| 2026-12-11 | Natural shift: 2018 data from TX, FL, NY, PA, IL (five most populous after CA) and AL (lower-income state) | Random states; all states | Same coding as training; large samples; geographic and economic variety; fixed before evaluation | Final |
 | 2026-12-10 | Exclude SEX and RAC1P from model inputs by default (configurable); keep them for subgroup evaluation | Include them | Study is about robustness, not fairness interventions; exclusion does not remove proxies (POBP, OCCP) | Default — confirm with supervisor |
 | 2026-12-10 | Keep duplicate rows | Drop duplicates | EDA: 501 feature-identical groups have both target values, so duplicates are likely distinct people | Final |
 | 2026-12-10 | Keep all rows flagged as outliers | Remove IQR outliers | WKHP flags come from the spike at 40 h; extreme values plausible or likely top-coded | Final |
@@ -27,7 +27,10 @@ A dated record of methodological decisions. Each entry is written **before** the
 | 2026-12-10 | Light tuning: one hyperparameter per model, 3–4 values, selected by validation ROC-AUC | No tuning; extensive grid search | Avoids comparing a well-configured model with a poorly configured one; test set never used for selection | Final |
 | 2026-12-10 | SVM probabilities via Platt scaling (CalibratedClassifierCV, sigmoid, 5-fold, ensemble=False) | SVC(probability=True) | Explicit and equivalent; probability=True is deprecated in newer scikit-learn | Final |
 | 2026-12-10 | Next phase added: literature review and supervisor proposal before shift experiments | Proceed directly to experiments | Grounds the study in prior work and lets the supervisor shape the design early | Final |
-| — | Shift intensity levels | 0/5/10/20/30% or other | Must be justified in Phase 5 | Pending |
+| 2026-12-11 | Covariate shift by mixture: fraction α ∈ {0, .1, .25, .5, .75, 1} of the test set drawn from one subpopulation (older workers, part-time, low education) | Generic percentages; editing feature values; exponential tilting | Interpretable intensity; selection on x keeps p(y\|x); α=0 is the unshifted case | Final |
+| 2026-12-11 | Label shift to positive rates {0.10, 0.20, 0.30, source, 0.50, 0.60, 0.70} by class-stratified resampling | One direction only | Keeps p(x\|y); covers both directions within pool limits | Final |
+| 2026-12-11 | Shifted test sets of 5,000 rows at every level, drawn without replacement | 10,000 rows | Largest size feasible for every level (part-time subgroup); equal size keeps metric noise equal | Final |
+| 2026-12-11 | Measure shift magnitude with a domain classifier (logistic regression, 5-fold CV ROC-AUC, no labels) | Report intensity only | Model-independent check that intensity reflects real distributional difference | Final |
 | 2026-12-11 | Position the project as a small-scale replication-and-extension study, not a new benchmark | Claim novelty | TableShift and WhyShift already study natural shift on ACS data | Final — discuss with supervisor |
 | 2026-12-11 | Add H6 (ID accuracy vs accuracy under shift) and revise expectation for H5 | Keep original hypotheses | Literature: accuracy-on-the-line; prevalence of Y\|X shift in tabular data | Final |
 | 2026-12-11 | Characterize the type of natural shift (covariate vs conditional) before comparing it with simulated shift | Compare performance only | WhyShift shows shift type changes conclusions | Final |
