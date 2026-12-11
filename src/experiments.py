@@ -67,3 +67,54 @@ def summarize(results: pd.DataFrame, metrics, by="model") -> pd.DataFrame:
     for m in metrics:
         agg[(m, "range")] = agg[(m, "max")] - agg[(m, "min")]
     return agg.sort_index(axis=1, level=0, sort_remaining=False)
+
+
+# ---------------------------------------------------------------------------
+# Robustness experiments (Phase 9)
+# ---------------------------------------------------------------------------
+def build_eval_sets(X_pool, y_pool, seed: int, natural: dict = None):
+    """All evaluation sets for one seed, each of size SHIFTED_TEST_N.
+
+    Returns a list of (shift_type, shift_name, intensity, X, y):
+      * ("reference", "uniform", 0.0)        - random sample of the source test pool (in-distribution)
+      * ("covariate", <subpopulation>, alpha) - for alpha > 0
+      * ("label", "positive_rate", rate)      - rate = target positive rate (the source rate included)
+      * ("natural", <state>, nan)             - random sample of another state's 2018 data
+    """
+    import numpy as np
+    from src.distribution_shift import (COVARIATE_ALPHAS, LABEL_RATES, SHIFTED_TEST_N, SUBPOPULATIONS,
+                                        covariate_shift_indices, label_shift_indices)
+    n = SHIFTED_TEST_N
+    sets = []
+    ref = covariate_shift_indices(X_pool, next(iter(SUBPOPULATIONS)), 0.0, n, seed)
+    sets.append(("reference", "uniform", 0.0, X_pool.iloc[ref], y_pool.iloc[ref]))
+    for name in SUBPOPULATIONS:
+        for a in COVARIATE_ALPHAS:
+            if a == 0:
+                continue
+            idx = covariate_shift_indices(X_pool, name, a, n, seed)
+            sets.append(("covariate", name, a, X_pool.iloc[idx], y_pool.iloc[idx]))
+    for r in LABEL_RATES:
+        idx = label_shift_indices(y_pool, r, n, seed)
+        rate = float(np.asarray(y_pool).mean()) if r is None else r
+        sets.append(("label", "positive_rate", round(rate, 4), X_pool.iloc[idx], y_pool.iloc[idx]))
+    for state, (Xs, ys) in (natural or {}).items():
+        samp = Xs.sample(n=min(n, len(Xs)), random_state=seed).index
+        sets.append(("natural", state, float("nan"), Xs.loc[samp], ys.loc[samp]))
+    return sets
+
+
+def run_robustness_seed(df, seed: int, natural: dict = None, splits: dict = None, train_n: int = 10_000):
+    """Train the five models once on unshifted data (this seed) and evaluate them on every eval set."""
+    from src.metrics import evaluate_scores
+    d = prepare_run_data(df, split_seed=seed, train_n=train_n, splits=splits)
+    X_pool, y_pool = d["X_test"].reset_index(drop=True), d["y_test"].reset_index(drop=True)
+    fitted = fit_models(d["X_train"], d["y_train"], model_seed=seed)
+    rows = []
+    for shift_type, shift_name, intensity, X, y in build_eval_sets(X_pool, y_pool, seed, natural):
+        for model, (pipe, fit_s) in fitted.items():
+            prob = pipe.predict_proba(X)[:, 1]
+            rows.append({"seed": seed, "model": model, "shift_type": shift_type, "shift_name": shift_name,
+                         "intensity": intensity, "n": len(y), "eval_positive_rate": float(y.mean()),
+                         "fit_seconds": round(fit_s, 2), **evaluate_scores(y, prob)})
+    return rows, fitted, d

@@ -55,3 +55,24 @@ def evaluate(model, X, y, threshold: float = 0.5) -> dict:
         out["log_loss"] = log_loss(y, np.clip(prob, 1e-15, 1 - 1e-15))
         out["ece"] = expected_calibration_error(y, prob)
     return out
+
+
+def evaluate_scores(y, prob_pos, threshold: float = 0.5) -> dict:
+    """All project metrics from predicted positive-class probabilities (one prediction pass).
+
+    Used in the robustness experiments, where each model is evaluated on many test sets.
+    Predictions are prob > threshold, which matches model.predict for these binary classifiers
+    (ties at exactly 0.5 go to the negative class, as in scikit-learn's argmax).
+    """
+    y = np.asarray(y)
+    prob_pos = np.asarray(prob_pos)
+    pred = (prob_pos > threshold).astype(int)
+    return {
+        "accuracy": accuracy_score(y, pred),
+        "balanced_accuracy": balanced_accuracy_score(y, pred),
+        "f1": f1_score(y, pred, zero_division=0),
+        "roc_auc": roc_auc_score(y, prob_pos) if len(np.unique(y)) > 1 else np.nan,
+        "brier": brier_score_loss(y, prob_pos),
+        "log_loss": log_loss(y, np.clip(prob_pos, 1e-15, 1 - 1e-15), labels=[0, 1]),
+        "ece": expected_calibration_error(y, prob_pos),
+    }
